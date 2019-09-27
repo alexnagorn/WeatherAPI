@@ -10,6 +10,7 @@ import services.LoginService;
 import services.ResponseByCity;
 
 import java.util.Map;
+import java.util.Set;
 
 public class MyStepdefs {
 
@@ -25,7 +26,7 @@ public class MyStepdefs {
     @When("^sending request for city \"([^\"]*)\" to get response$")
     public void sendingRequestForCityToGetResponse(String city) {
         response = ResponseByCity.getRequestWeatherBody(city);
-        System.out.println("Response = "+response);
+        System.out.println("Response = " + response);
     }
 
     @Then("^System should receive response with name parameter from API$")
@@ -45,6 +46,7 @@ public class MyStepdefs {
         Assert.assertNotNull(id);
         System.out.println("id = " + id);
     }
+
     @Then("^System should receive response with cod parameter from API$")
     public void systemShouldReceiveResponseWithCodParameterFromAPI() {
         Map<Integer, Integer> responseAsList = response.jsonPath().getMap("$");
@@ -73,11 +75,11 @@ public class MyStepdefs {
         System.out.println("Name = " + name);
 
         String cod = responseAsList.get("cod");
-        Assert.assertEquals(cod,"404");
+        Assert.assertEquals(cod, "404");
         System.out.println("Cod = " + cod);
 
         String message = responseAsList.get("message");
-        Assert.assertEquals(message,"city not found");
+        Assert.assertEquals(message, "city not found");
         System.out.println("Message = " + message);
     }
 
@@ -86,10 +88,10 @@ public class MyStepdefs {
         dataWeatherService.getRequestWeatherCoordLon(city);
     }
 
-    @When("^sending request for city \"([^\"]*)\" to get latitude$")
-    public void sendingRequestForCityToGetLatitude(String city) {
-        dataWeatherService.getRequestWeatherCoordLat(city);
-    }
+//    @When("^sending request for city \"([^\"]*)\" to get latitude$")
+//    public void sendingRequestForCityToGetLatitude(String city) {
+//        dataWeatherService.getRequestWeatherCoordLat(city);
+//    }
 
     @When("^sending request for city \"([^\"]*)\" to get temperature$")
     public void sendingRequestForCity(String city) {
@@ -128,6 +130,7 @@ public class MyStepdefs {
 
     @When("^sending request for city \"([^\"]*)\" to get Id$")
     public void sendingRequestForCityToGetId(String city) {
+
         dataWeatherService.getRequestWeatherId(city);
     }
 
@@ -144,71 +147,7 @@ public class MyStepdefs {
     @Then("^System should receive response with temperature from API$")
     public void systemShouldReceiveResponseWithTemperatureFromAPI() {
         Assert.assertNotNull(dataWeatherService.getRequestWeatherTemperature("Wroclaw"));
-      //  Assert.assertNotNull(temperature);
-    }
-
-    @Then("^System should receive response with pressure from API$")
-    public void systemShouldReceiveResponseWithPressureFromAPI() {
-        Assert.assertNotNull("pressure");
-    }
-
-    @Then("^System should receive response with humidity from API$")
-    public void systemShouldReceiveResponseWithHumidityFromAPI() {
-        Assert.assertNotNull("humidity");
-    }
-
-    @Then("^System should receive parameter from API$")
-    public void systemShouldReceiveParameterFromAPI() {
-        Assert.assertNotNull("extractedParameter");
-    }
-
-    @Then("^System should receive response with longitude from API$")
-    public void systemShouldReceiveResponseWithLongitudeFromAPI() {
-        Assert.assertNotNull("coordLon");
-    }
-
-    @Then("^System should receive response with latitude from API$")
-    public void systemShouldReceiveResponseWithLatitudeFromAPI() {
-        Assert.assertNotNull("coordLat");
-    }
-
-
-
-    @Then("^System should receive response with minimum temperature from API$")
-    public void systemShouldReceiveResponseWithMinimumTemperatureFromAPI() {
-        Assert.assertNotNull("tempMin");
-    }
-
-
-    @Then("^System should receive response with visibility from API$")
-    public void systemShouldReceiveResponseWithVisibilityFromAPI() {
-        Assert.assertNotNull("visibility");
-    }
-
-    @Then("^System should receive response with wind speed from API$")
-    public void systemShouldReceiveResponseWithWindSpeedFromAPI() {
-        Assert.assertNotNull("windSpeed");
-    }
-
-    @Then("^System should receive response with Id from API$")
-    public void systemShouldReceiveResponseWithIdFromAPI() {
-        Assert.assertNotNull("timezone");
-    }
-
-    @Then("^System should receive response with name from API$")
-    public void systemShouldReceiveResponseWithNameFromAPI() {
-
-        Assert.assertNotNull("name");
-    }
-
-    @Then("^System should receive response with cod from API$")
-    public void systemShouldReceiveResponseWithCodFromAPI() {
-        Assert.assertNotNull("name");
-    }
-
-    @Then("^System should receive response with timezone from API$")
-    public void systemShouldReceiveResponseWithTimezoneFromAPI() {
-        Assert.assertNotNull("cod");
+        //  Assert.assertNotNull(temperature);
     }
 
     @Then("^System should not receive response with temperature from API$")
@@ -216,13 +155,256 @@ public class MyStepdefs {
 //        Assert.assertNotNull();
 //        Assert.assertNull(dataWeatherService.getRequestWeatherTemperature());
     }
-}
 
-// Method for all parameters
-//    @When("^sending request for city \"([^\"]*)\" to get \"([^\"]*)\"/\"([^\"]*)\"$")
-//    public void sendingRequestForCityToGet(String city, String parameter1, String parameter2) {
-//        System.out.println("in stepdef  = " + city + "\n" + parameter1 + "." + parameter2);
-//
-//        dataWeatherService.getAnyRequestWeather(city,parameter1,parameter2);
-//    }
+// Positive method for WIND SPEED
+    @Then("^System should receive response with wind speed parameter from API$")
+    public void systemShouldReceiveResponseWithWindSpeedParameterFromAPI() {
+// get whole parameters like one JSON object moved to the Map(HashMap)
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+//get key set on 1st level
+        String responseAsListEntrySet = String.valueOf(responseAsList.entrySet()); //1st version
+        System.out.println("responseAsListEntrySet = " + responseAsListEntrySet);
+
+//get values set on 1st level
+        String responseAsListKeyset = String.valueOf(responseAsList.keySet()); //1st version
+        System.out.println("responseAsListKeyset = " + responseAsListKeyset);
+
+//get keys and values of all JSON response
+        Set<Map.Entry<String, String>> responseAsListKeysAndValues = (Set<Map.Entry<String, String>>) responseAsList.entrySet();
+        System.out.println("windKeysAndValues=" + responseAsListKeysAndValues);
+
+//get parameters in {} braces, take whole sub level
+        String wind = String.valueOf(responseAsList.get("wind")); //1st version
+        System.out.println("Whole Wind level attributes = " + wind);
+
+//get exactly wind speed parameter                                                      -------------------------------- windSpeed
+        Map<String, Float> windSpeed = response.jsonPath().getMap("wind");
+        System.out.println("windSpeed = " + windSpeed.get("speed"));
+
+//get exactly main temp parameter                                                       -------------------------------- mainTemp
+ //       Map<String, Float> mainTemp = response.jsonPath().getMap("main");
+ //       System.out.println("mainTemp = " + mainTemp.get("temp"));
+
+        Assert.assertNotNull(windSpeed);
+        System.out.println("Wind Speed is not null");
+    }
+
+// Positive method for WIND DEGREES
+    @Then("^System should receive response with wind degrees parameter from API$")
+    public void systemShouldReceiveResponseWithWindDegreesParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Integer> wind = response.jsonPath().getMap("wind");
+        Integer windDegrees = wind.get("deg");
+        System.out.println("WindDegrees = " + windDegrees);
+
+        Assert.assertNotNull(windDegrees);
+        System.out.println("Wind Degrees is not null");
+    }
+
+//  Negative method for WIND SPEED
+    @Then("^System should receive negative wind speed response parameter from API$")
+    public void systemShouldReceiveNegativeWindSpeedResponseParameterFromAPI() {
+
+        Map<String, String> responseAsList = response.jsonPath().getMap("wind");
+        System.out.println("API Response = " + responseAsList);
+
+        Assert.assertNull(responseAsList);
+        System.out.println("Wind parameters are null");
+
+    }
+
+// Positive method for LATITUDE COORDINATE
+    @Then("^System should receive response with latitude coordinate parameter from API$")
+    public void systemShouldReceiveResponseWithLatitudeCoordinateParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Float> wind = response.jsonPath().getMap("coord");
+        Float latitude = wind.get("lat");
+        System.out.println("Latitude = " + latitude);
+
+        Assert.assertNotNull(latitude);
+        System.out.println("Latitude coordinate is not null");
+    }
+
+// Positive method for LONGITUDE COORDINATE
+    @Then("^System should receive response with longitude coordinate parameter from API$")
+    public void systemShouldReceiveResponseWithLongitudeCoordinateParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Float> wind = response.jsonPath().getMap("coord");
+        Float longitude = wind.get("lon");
+        System.out.println("Longitude = " + longitude);
+
+        Assert.assertNotNull(longitude);
+        System.out.println("Longitude coordinate is not null");
+    }
+
+//  Negative method for LONGITUDE
+    @Then("^System should not receive alphabetical longitude response parameter from API$")
+    public void systemShouldReceiveNumericLongitudeResponseParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Float> wind = response.jsonPath().getMap("coord");
+        Float longitude = wind.get("lon");
+        System.out.println("Longitude = " + longitude);
+
+        if ((!((response.jsonPath().getMap("coord").get("lon")) instanceof Character))) {
+            System.out.println("Longitude coordinate is not of Character type");
+        }
+    }
+
+    @Then("^System should not receive alphabetical latitude response parameter from API$")
+    public void systemShouldNotReceiveAlphabeticalLatitudeResponseParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Float> wind = response.jsonPath().getMap("coord");
+        Float latitude = wind.get("lon");
+        System.out.println("Latitude = " + latitude);
+
+        if ((!((response.jsonPath().getMap("coord").get("lon")) instanceof Character))) {
+            System.out.println("Latitude coordinate is not of Character type");
+        }
+    }
+
+    @Then("^System should not receive negative longitude response parameter from API$")
+    public void systemShouldNotReceiveNegativeLongitudeResponseParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Float> wind = response.jsonPath().getMap("coord");
+        Float longitude = wind.get("lon");
+        System.out.println("Longitude = " + longitude);
+
+        if (!(longitude < 0)) {
+            System.out.println("Longitude coordinate has positive value");
+        }
+    }
+
+    @Then("^System should not receive negative latitude response parameter from API$")
+    public void systemShouldNotReceiveNegativeLatitudeResponseParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Float> wind = response.jsonPath().getMap("coord");
+        Float latitude = wind.get("lon");
+        System.out.println("Latitude = " + latitude);
+
+        if (!(latitude < 0)) {
+            System.out.println("Latitude coordinate has positive value");
+        }
+    }
+
+    @Then("^System should receive response with base parameter from API$")
+    public void systemShouldReceiveResponseWithBaseParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println(responseAsList);
+        String base = responseAsList.get("base");
+        Assert.assertNotNull(base);
+        System.out.println("Base = " + base);
+    }
+
+    @Then("^System should receive response with visibility parameter from API$")
+    public void systemShouldReceiveResponseWithVisibilityParameterFromAPI() {
+        Map<String, Integer> responseAsList = response.jsonPath().getMap("$");
+        System.out.println(responseAsList);
+        Integer visibility = responseAsList.get("visibility");
+        Assert.assertNotNull(visibility);
+        System.out.println("Visibility = " + visibility);
+    }
+
+    @Then("^System should receive response with dt parameter from API$")
+    public void systemShouldReceiveResponseWithDtParameterFromAPI() {
+        Map<String, Integer> responseAsList = response.jsonPath().getMap("$");
+        System.out.println(responseAsList);
+        Integer dt = responseAsList.get("dt");
+        Assert.assertNotNull(dt);
+        System.out.println("dt = " + dt);
+    }
+
+    @Then("^System should receive response with sys type parameter from API$")
+    public void systemShouldReceiveResponseWithSysTypeParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Integer> wind = response.jsonPath().getMap("sys");
+        Integer type = wind.get("type");
+        System.out.println("Sys type = " + type);
+
+        Assert.assertNotNull(type);
+        System.out.println("Sys type is not null");
+    }
+
+    @Then("^System should receive response with sys id parameter from API$")
+    public void systemShouldReceiveResponseWithSysIdParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Integer> wind = response.jsonPath().getMap("sys");
+        Integer id = wind.get("id");
+        System.out.println("Sys Id = " + id);
+
+        Assert.assertNotNull(id);
+        System.out.println("Sys Id is not null");
+    }
+
+    @Then("^System should receive response with sys message parameter from API$")
+    public void systemShouldReceiveResponseWithSysMessageParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Float> wind = response.jsonPath().getMap("sys");
+        Float message = wind.get("message");
+        System.out.println("Sys Message = " + message);
+
+        Assert.assertNotNull(message);
+        System.out.println("Sys Message is not null");
+    }
+
+    @Then("^System should receive response with sys country parameter from API$")
+    public void systemShouldReceiveResponseWithSysCountryParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, String> wind = response.jsonPath().getMap("sys");
+        String country = wind.get("country");
+        System.out.println("Sys country = " + country);
+
+        Assert.assertNotNull(country);
+        System.out.println("Sys country is not null");
+    }
+
+    @Then("^System should receive response with sys sunrise parameter from API$")
+    public void systemShouldReceiveResponseWithSysSunriseParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Integer> wind = response.jsonPath().getMap("sys");
+        Integer sunrise = wind.get("sunrise");
+        System.out.println("Sunrise = " + sunrise);
+
+        Assert.assertNotNull(sunrise);
+        System.out.println("Sunrise is not null");
+    }
+
+    @Then("^System should receive response with sys sunset parameter from API$")
+    public void systemShouldReceiveResponseWithSysSunsetParameterFromAPI() {
+        Map<String, String> responseAsList = response.jsonPath().getMap("$");
+        System.out.println("responseAsList=" + responseAsList);
+
+        Map<String, Integer> wind = response.jsonPath().getMap("sys");
+        Integer sunset = wind.get("sunset");
+        System.out.println("Sunset = " + sunset);
+
+        Assert.assertNotNull(sunset);
+        System.out.println("Sunset is not null");
+    }
+}
 

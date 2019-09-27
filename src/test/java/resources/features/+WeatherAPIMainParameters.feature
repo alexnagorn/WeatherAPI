@@ -12,6 +12,7 @@ Feature: Weather API check scenarios
 #  "cod": 200
 #  "timezone": 7200,
 
+
     Scenario Outline: Checking presence of the Name parameter for the city
     Given web resource openweathermap should be available for access
     When sending request for city "<city>" to get response
@@ -46,6 +47,36 @@ Feature: Weather API check scenarios
     Given web resource openweathermap should be available for access
     When sending request for city "<city>" to get response
     Then System should receive response with timezone parameter from API
+    Examples:
+      |city     |
+      |Berlin   |
+      |London   |
+      |Wroclaw  |
+
+  Scenario Outline: Checking presence of the base parameter for the city
+    Given web resource openweathermap should be available for access
+    When sending request for city "<city>" to get response
+    Then System should receive response with base parameter from API
+    Examples:
+      |city     |
+      |Berlin   |
+      |London   |
+      |Wroclaw  |
+
+  Scenario Outline: Checking presence of the visibility parameter for the city
+    Given web resource openweathermap should be available for access
+    When sending request for city "<city>" to get response
+    Then System should receive response with visibility parameter from API
+    Examples:
+      |city     |
+      |Berlin   |
+      |London   |
+      |Wroclaw  |
+
+  Scenario Outline: Checking presence of the dt parameter for the city
+    Given web resource openweathermap should be available for access
+    When sending request for city "<city>" to get response
+    Then System should receive response with dt parameter from API
     Examples:
       |city     |
       |Berlin   |
