@@ -93,7 +93,7 @@ Feature: Weather API check scenarios
       |city              |
       |979343432342423   |
       |QWERTYUIOP        |
-      |Вроцлав           |
+      |InvalidCity123456 |
 
 
 

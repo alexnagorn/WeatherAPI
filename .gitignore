@@ -1,0 +1,28 @@
+# Compiled class files
+target/
+*.class
+
+# Log files
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+*.jar
+*.war
+*.ear
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# Serenity reports
+target/site/serenity/

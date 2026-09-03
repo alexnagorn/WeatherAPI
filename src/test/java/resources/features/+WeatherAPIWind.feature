@@ -22,6 +22,7 @@ Feature: Weather API check scenarios
       |Berlin   |
       |London   |
       |Wroclaw  |
+      |Funchal  |
 
   Scenario Outline: Checking presence of the wind degrees parameter for the city
     Given web resource openweathermap should be available for access
@@ -34,6 +35,7 @@ Feature: Weather API check scenarios
       |Berlin   |
       |London   |
       |Wroclaw  |
+      |Funchal  |
 
     # Negative scenarios
 
@@ -45,7 +47,7 @@ Feature: Weather API check scenarios
       |city              |
       |979343432342423   |
       |QWERTYUIOP        |
-      |Вроцлав           |
+      |InvalidCity123456 |
 
 
 
