@@ -24,5 +24,11 @@ Thumbs.db
 mvnw
 mvnw.cmd
 
+# Local secrets and test reports
+.env
+allure-results/
+allure-report/
+pom.xml.versionsBackup
+
 # Serenity reports
 target/site/serenity/

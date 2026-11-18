@@ -64,6 +64,16 @@ Feature: Weather API check scenarios
       |London   |
       |Wroclaw  |
 
+  Scenario Outline: Checking weather max temperature parameters for the city
+    Given web resource openweathermap should be available for access
+    When sending request for city "<city>" to get response
+    Then System should receive response with temp_max parameter from API
+    Examples:
+      |city     |
+      |Berlin   |
+      |London   |
+      |Wroclaw  |
+
 # Negative scenarios
 
   Scenario Outline: Checking wrong weather temperature parameters for the city
@@ -72,9 +82,9 @@ Feature: Weather API check scenarios
     Then System should not receive response with temperature from API
     Examples:
       |city     |
-      |city     |
-      |12trcg3tgct    |
-      |!1234    |
+      |NoSuchCityXq7m1 |
+      |NoSuchCityYv8p2 |
+      |NoSuchCityZw9r3 |
 
 
 

@@ -83,6 +83,46 @@ Feature: Weather API check scenarios
       |London   |
       |Wroclaw  |
 
+  Scenario Outline: Checking presence of the weather condition id parameter for the city
+    Given web resource openweathermap should be available for access
+    When sending request for city "<city>" to get response
+    Then System should receive response with weather condition id parameter from API
+    Examples:
+      |city     |
+      |Berlin   |
+      |London   |
+      |Wroclaw  |
+
+  Scenario Outline: Checking presence of the weather main parameter for the city
+    Given web resource openweathermap should be available for access
+    When sending request for city "<city>" to get response
+    Then System should receive response with weather main parameter from API
+    Examples:
+      |city     |
+      |Berlin   |
+      |London   |
+      |Wroclaw  |
+
+  Scenario Outline: Checking presence of the weather description parameter for the city
+    Given web resource openweathermap should be available for access
+    When sending request for city "<city>" to get response
+    Then System should receive response with weather description parameter from API
+    Examples:
+      |city     |
+      |Berlin   |
+      |London   |
+      |Wroclaw  |
+
+  Scenario Outline: Checking presence of the weather icon parameter for the city
+    Given web resource openweathermap should be available for access
+    When sending request for city "<city>" to get response
+    Then System should receive response with weather icon parameter from API
+    Examples:
+      |city     |
+      |Berlin   |
+      |London   |
+      |Wroclaw  |
+
     # Negative scenarios
 
   Scenario Outline: Checking absence of the Name parameter for the city and related Error message

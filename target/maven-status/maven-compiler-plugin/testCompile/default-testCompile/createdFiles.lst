@@ -1,5 +1,2 @@
-services\LoginService.class
-services\DataWeatherService.class
-test_runners\TestRunner.class
-services\ResponseByCity.class
-gherkin_definitions\MyStepdefs.class
+config\TestConfig.class
+api\client\WeatherApiClientTest.class
