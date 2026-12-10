@@ -1,0 +1,11 @@
+D:\Development\Projects\WeatherAPIAIMod\src\main\java\api\client\WeatherApiClient.java
+D:\Development\Projects\WeatherAPIAIMod\src\main\java\api\config\ApiConfig.java
+D:\Development\Projects\WeatherAPIAIMod\src\main\java\api\model\Clouds.java
+D:\Development\Projects\WeatherAPIAIMod\src\main\java\api\model\Coord.java
+D:\Development\Projects\WeatherAPIAIMod\src\main\java\api\model\Main.java
+D:\Development\Projects\WeatherAPIAIMod\src\main\java\api\model\Sys.java
+D:\Development\Projects\WeatherAPIAIMod\src\main\java\api\model\WeatherCondition.java
+D:\Development\Projects\WeatherAPIAIMod\src\main\java\api\model\WeatherResponse.java
+D:\Development\Projects\WeatherAPIAIMod\src\main\java\api\model\Wind.java
+D:\Development\Projects\WeatherAPIAIMod\src\main\java\context\TestContext.java
+D:\Development\Projects\WeatherAPIAIMod\src\main\java\utils\TemperatureConverter.java

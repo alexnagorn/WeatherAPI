@@ -1,11 +1,3 @@
 D:\Development\Projects\WeatherAPIAIMod\src\test\java\api\client\WeatherApiClientTest.java
 D:\Development\Projects\WeatherAPIAIMod\src\test\java\config\TestConfig.java
-D:\Development\Projects\WeatherAPIAIMod\src\test\java\hooks\ScenarioHooks.java
-D:\Development\Projects\WeatherAPIAIMod\src\test\java\steps\common\CommonSteps.java
-D:\Development\Projects\WeatherAPIAIMod\src\test\java\steps\common\TestHooks.java
-D:\Development\Projects\WeatherAPIAIMod\src\test\java\steps\validation\ValidationSteps.java
-D:\Development\Projects\WeatherAPIAIMod\src\test\java\steps\weather\CoordSteps.java
-D:\Development\Projects\WeatherAPIAIMod\src\test\java\steps\weather\TemperatureSteps.java
-D:\Development\Projects\WeatherAPIAIMod\src\test\java\steps\weather\WindSteps.java
-D:\Development\Projects\WeatherAPIAIMod\src\test\java\test_runners\TestRunner.java
 D:\Development\Projects\WeatherAPIAIMod\src\test\java\utils\TemperatureConverterTest.java
